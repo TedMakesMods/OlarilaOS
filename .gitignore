@@ -1,0 +1,104 @@
+# OlarilaOS .gitignore
+
+# Build artifacts
+build/
+build_*/
+*.iso
+*.img
+*.qcow2
+*.vdi
+*.vmdk
+*.ova
+*.o
+*.a
+*.so
+*.ko
+*.mod.c
+*.mod.o
+*.symvers
+*.order
+Module.symvers
+modules.order
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.kate-swp
+*.sublime-*
+
+# Cache / Temp
+__pycache__/
+*.pyc
+*.pyo
+*.retry
+tmp/
+*.tmp
+*~
+*.bak
+*.log
+
+# System / OS
+*.local/
+.cache/
+.trash/
+.Trash/
+
+# Secrets
+*.key
+*.pem
+*.crt
+*.csr
+*.secret
+.env
+*.env.local
+
+# Package manager cache
+/var/cache/olarila/
+/var/lib/olarila/
+
+# User config (keep template, ignore user-specific)
+config/*.local.conf
+!.config/olarila/
+
+# Large files
+*.bin
+*.raw
+*.iso
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.bz2
+
+# Documentation generated
+docs/_build/
+docs/build/
+
+# Logs
+*.log
+/var/log/olarila-*.log
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# OS specific
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Testing
+test-results/
+coverage/
+*.html
+__pycache__/
+.pytest_cache/
+
+# Keep the sample
+!sample.*
+!*.example

@@ -1,0 +1,14 @@
+[Unit]
+Description=OlarilaOS Boot Service
+After=local-fs.target
+Before=graphical.target
+ConditionPathExists=/usr/share/olarila
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/olarila-boot-setup
+Environment=HOME=/root
+
+[Install]
+WantedBy=graphical.target

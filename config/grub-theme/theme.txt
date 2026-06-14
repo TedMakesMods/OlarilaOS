@@ -1,0 +1,64 @@
+# OlarilaOS GRUB Theme
+# Based on modern design language
+
+# Colors
+title-color: "white"
+title-text-color: "white"
+desktop-color: "black"
+
+# Desktop image
+desktop-image: "background.png"
+
+# Menu box
+menu-box-color: "black"
+menu-box-margin: 5
+menu-box-padding: 5
+menu-box-width: 500
+menu-box-height: 300
+
+# Menu items
+menu-item-color: "white"
+menu-item-font: "Inter 14"
+menu-item-margin: 5
+menu-item-padding: 10
+menu-item-spacing: 10
+menu-item-highlight-color: "light-cyan"
+menu-item-highlight-bg-color: "dark-gray"
+
+# Selected menu item
+menu-selected-item-color: "light-cyan"
+menu-selected-item-font: "Inter 14 bold"
+menu-selected-item-highlight-color: "light-cyan"
+menu-selected-item-highlight-bg-color: "dark-gray"
+
+# Boot menu
+boot-menu-color: "white"
+boot-menu-font: "Inter 12"
+boot-menu-label-color: "light-gray"
+
+# Progress bar
+progress-bar-color: "light-cyan"
+progress-bar-height: 10
+progress-bar-width: 400
+progress-bar-x: 100
+progress-bar-y: 400
+
+# Timeout
+timeout-color: "light-gray"
+timeout-font: "Inter 12"
+timeout-x: 100
+timeout-y: 450
+
+# Help text
+help-color: "light-gray"
+help-font: "Inter 10"
+help-x: 100
+help-y: 500
+
+# Wallpaper
+wallpaper-mode: "center"
+wallpaper-color: "black"
+
+# Animation
+animation-speed: 100
+animation-type: "fade"

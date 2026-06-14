@@ -1,0 +1,15 @@
+[Unit]
+Description=OlarilaOS Settings Service
+After=local-fs.target
+Before=graphical.target
+ConditionPathExists=/usr/share/olarila
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/olarila-settings
+Environment=HOME=/root
+EnvironmentFile=-/etc/olarila/settings.conf
+
+[Install]
+WantedBy=graphical.target

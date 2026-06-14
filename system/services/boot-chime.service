@@ -1,0 +1,14 @@
+[Unit]
+Description=OlarilaOS Boot Chime
+After=local-fs.target
+Before=graphical.target
+ConditionPathExists=/usr/share/olarila/boot-chime.wav
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/aplay /usr/share/olarila/boot-chime.wav
+Environment=HOME=/root
+
+[Install]
+WantedBy=graphical.target

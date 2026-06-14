@@ -1,0 +1,251 @@
+# OlarilaOS Desktop Configuration
+# Sway Wayland Compositor - v0.1.0
+# Hybrid of macOS/Win11/Linux desktop experience
+
+set $mod Mod4
+set $left h
+set $down j
+set $up k
+set $right l
+
+# Fonts
+font pango:Inter 10
+
+# Gaps & Borders
+gaps inner 6
+gaps outer 2
+smart_gaps on
+smart_borders on
+default_border pixel 2
+
+# Colors (OlarilaOS Dark Theme)
+set $bg #1a1a2e
+set $fg #ffffff
+set $accent #4C7899
+set $accent2 #285577
+set $urgent #ff5e57
+set $surface rgba(255,255,255,0.08)
+
+client.focused          $accent  $accent2 $fg $accent  $accent2
+client.focused_inactive $surface $bg      #888888 $surface $bg
+client.unfocused        $surface $bg      #666666 $surface $bg
+client.urgent           $urgent  $urgent  $fg     $urgent  $urgent
+client.placeholder      $bg      $bg      $fg     $bg      $bg
+client.background       $bg
+
+# Input
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+    middle_emulation enabled
+    dwt enabled
+    drag enabled
+    drag_lock enabled
+    pointer_accel 0.3
+}
+
+input type:keyboard {
+    xkb_layout us
+    xkb_options caps:swapescape
+}
+
+# Output
+output * bg /usr/share/olarila/wallpapers/default.png fill
+
+# === APPLICATION LAUNCHERS ===
+set $terminal       foot
+set $browser        olarila-browser
+set $files          olarila-files
+set $appstore       olarila-appstore gui
+set $code           olarila-code
+set $music          olarila-music-studio
+set $video          olarila-video-studio
+set $photos         olarila-photos
+set $calc           olarila-calculator
+set $notes          olarila-notes
+set $settings       olarila-settings-gui
+set $media          olarila-media-player
+set $game           olarila-game-center
+set $dock           olarila-dock toggle
+set $control        olarila-control-centre show
+set $notifications  olarila-notifications show
+set $gaming         olarila-gaming-mode toggle
+
+# === KEY BINDINGS ===
+
+# Application launchers
+bindsym $mod+Return exec $terminal
+bindsym $mod+d      exec $appstore
+bindsym $mod+b      exec $browser
+bindsym $mod+e      exec $files
+bindsym $mod+v      exec $code
+bindsym $mod+m      exec $music
+bindsym $mod+Shift+v exec $video
+bindsym $mod+p      exec $photos
+bindsym $mod+c      exec $calc
+bindsym $mod+n      exec $notes
+bindsym $mod+i      exec $settings
+bindsym $mod+o      exec $media
+bindsym $mod+g      exec $gaming
+bindsym $mod+period exec $control
+bindsym $mod+comma  exec $notifications
+
+# Dock & UI
+bindsym $mod+space   exec $dock
+bindsym $mod+Escape  exec wlogout
+
+# Screenshots
+bindsym Print           exec grim -g "$(slurp)" - | wl-copy
+bindsym $mod+Print      exec grim - | wl-copy
+bindsym $mod+Shift+Print exec grim -g "$(slurp)" ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
+
+# Media keys
+bindsym XF86AudioRaiseVolume   exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume   exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute          exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMicMute       exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym XF86AudioPlay          exec playerctl play-pause
+bindsym XF86AudioNext          exec playerctl next
+bindsym XF86AudioPrev          exec playerctl previous
+bindsym XF86MonBrightnessUp    exec brightnessctl set +5%
+bindsym XF86MonBrightnessDown  exec brightnessctl set 5%-
+
+# Window management
+bindsym $mod+q kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+bindsym $mod+Shift+a focus child
+
+# Focus
+bindsym $mod+$left   focus left
+bindsym $mod+$down   focus down
+bindsym $mod+$up     focus up
+bindsym $mod+$right  focus right
+bindsym $mod+Tab     focus next
+
+# Move
+bindsym $mod+Shift+$left   move left
+bindsym $mod+Shift+$down   move down
+bindsym $mod+Shift+$up     move up
+bindsym $mod+Shift+$right  move right
+
+# Layout
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+$left split h
+bindsym $mod+$down split v
+
+# Workspaces
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+bindsym $mod+9 workspace $ws9
+bindsym $mod+0 workspace $ws10
+
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace $ws6
+bindsym $mod+Shift+7 move container to workspace $ws7
+bindsym $mod+Shift+8 move container to workspace $ws8
+bindsym $mod+Shift+9 move container to workspace $ws9
+bindsym $mod+Shift+0 move container to workspace $ws10
+
+# Scratchpad
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+# Resize mode
+mode "resize" {
+    bindsym h resize shrink width 10 px
+    bindsym j resize grow height 10 px
+    bindsym k resize shrink height 10 px
+    bindsym l resize grow width 10 px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# Reload/Restart
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec swaymsg exit
+
+# Bars (managed by Waybar)
+bar {
+    position top
+    status_command waybar
+    pango_markup enabled
+    bindsym button4 nop
+    bindsym button5 nop
+}
+
+# === AUTOSTART ===
+exec_always {
+    # Wallpaper
+    swaybg -i /usr/share/olarila/wallpapers/default.png -m fill -f &
+
+    # Waybar panel
+    waybar &
+
+    # Notification daemon
+    mako &
+
+    # Clipboard manager
+    wl-paste --watch cliphist store &
+
+    # Idle management
+    swayidle -w \
+        timeout 300 'swaymsg "output * power off"' \
+        resume 'swaymsg "output * power on"' \
+        timeout 600 'swaylock -c 000000' \
+        before-sleep 'swaylock -c 000000' &
+
+    # Network applet
+    nm-applet --indicator &
+
+    # Bluetooth
+    blueman-applet &
+
+    # Power manager
+    #xfce4-power-manager &
+
+    # OlarilaOS init
+    olarila-system-init &
+}
+
+# Gaps mode
+mode "gaps" {
+    bindsym plus gaps inner current plus 5
+    bindsym minus gaps inner current minus 5
+    bindsym 0 gaps inner current set 0
+    bindsym Shift+plus gaps outer current plus 5
+    bindsym Shift+minus gaps outer current minus 5
+    bindsym Shift+0 gaps outer current set 0
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+g mode "gaps"
+
+# Include user config
+include $HOME/.config/sway/config.d/*

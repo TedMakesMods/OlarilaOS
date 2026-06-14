@@ -1,0 +1,15 @@
+[Unit]
+Description=OlarilaOS Boot Animation
+After=local-fs.target
+Before=display-manager.service
+DefaultDependencies=no
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/olarila-boot-animation
+StandardOutput=tty
+StandardInput=tty
+StandardError=tty
+
+[Install]
+WantedBy=sysinit.target

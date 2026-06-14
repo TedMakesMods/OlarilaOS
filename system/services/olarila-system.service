@@ -1,0 +1,14 @@
+[Unit]
+Description=OlarilaOS System Integration
+After=graphical-session.target
+Requires=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/olarila-system-init
+Restart=on-failure
+RestartSec=3
+Environment=HOME=%h
+
+[Install]
+WantedBy=graphical-session.target

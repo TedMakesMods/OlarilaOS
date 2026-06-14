@@ -1,0 +1,14 @@
+[Unit]
+Description=OlarilaOS Splash Screen
+After=systemd-udev-settle.service
+Before=display-manager.service
+ConditionPathExists=/usr/share/olarila/splash.png
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/fbgrab /usr/share/olarila/splash.png
+Environment=HOME=/root
+
+[Install]
+WantedBy=graphical.target

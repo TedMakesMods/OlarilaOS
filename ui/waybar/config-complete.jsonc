@@ -1,0 +1,188 @@
+// OlarilaOS Waybar Configuration (Full)
+// macOS-style top bar with complete system integration
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 8,
+    "margin-top": 0,
+    "margin-bottom": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "exclusive": true,
+
+    "modules-left": [
+        "custom/launcher",
+        "custom/logo",
+        "sway/workspaces",
+        "sway/mode",
+        "custom/appmenu"
+    ],
+
+    "modules-center": [
+        "sway/window"
+    ],
+
+    "modules-right": [
+        "custom/control-centre",
+        "custom/notifications",
+        "tray",
+        "custom/vpn",
+        "network",
+        "pulseaudio",
+        "custom/gpu",
+        "cpu",
+        "memory",
+        "battery",
+        "clock",
+        "custom/power"
+    ],
+
+    // === Left Modules ===
+    "custom/launcher": {
+        "format": "  ",
+        "on-click": "olarila-appstore gui",
+        "tooltip": "Open App Store"
+    },
+
+    "custom/logo": {
+        "format": "⬡   ",
+        "on-click": "olarila-dock toggle",
+        "tooltip": "OlarilaOS",
+        "interval": "once"
+    },
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}",
+        "persistent-workspaces": {
+            "1": [], "2": [], "3": [], "4": [], "5": [],
+            "6": [], "7": [], "8": [], "9": [], "10": []
+        },
+        "format-icons": {
+            "1": "1", "2": "2", "3": "3", "4": "4", "5": "5",
+            "6": "6", "7": "7", "8": "8", "9": "9", "10": "10"
+        }
+    },
+
+    "sway/mode": {
+        "format": "<span style='italic'> {}</span>",
+        "tooltip": false
+    },
+
+    "custom/appmenu": {
+        "format": "  ",
+        "on-click": "olarila-appstore gui"
+    },
+
+    // === Center Modules ===
+    "sway/window": {
+        "format": "{}",
+        "max-length": 60,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": "🔥 $1 - Olarila Web",
+            "(.*) — Visual Studio Code": "💻 $1 - Olarila Code"
+        },
+        "tooltip": true
+    },
+
+    // === Right Modules ===
+    "custom/control-centre": {
+        "format": "  ",
+        "on-click": "olarila-control-centre show",
+        "tooltip": "Control Centre",
+        "interval": 5
+    },
+
+    "custom/notifications": {
+        "format": "  ",
+        "on-click": "olarila-notifications show",
+        "tooltip": "Notification Centre",
+        "interval": 15,
+        "exec": "olarila-notifications count 2>/dev/null || echo 0"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8,
+        "show-passive-items": true
+    },
+
+    "custom/vpn": {
+        "format": "{icon}",
+        "format-icons": {
+            "connected": "🔒",
+            "disconnected": "🔓"
+        },
+        "interval": 10,
+        "exec": "if nmcli con show --active 2>/dev/null | grep -q vpn; then echo 'connected'; else echo 'disconnected'; fi"
+    },
+
+    "network": {
+        "format-wifi": "📶 {signalStrength}%",
+        "format-ethernet": "🌐 {ipaddr}",
+        "format-disconnected": "📡",
+        "tooltip-format": "Network: {ifname}\nIP: {ipaddr}\nGW: {gwaddr}",
+        "on-click": "nm-connection-editor",
+        "interval": 30
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "🔇",
+        "format-icons": {
+            "default": ["🔈", "🔉", "🔊"]
+        },
+        "on-click": "pavucontrol",
+        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+    },
+
+    "custom/gpu": {
+        "format": "🎮 {}",
+        "interval": 30,
+        "exec": "if command -v nvidia-smi &>/dev/null; then nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader 2>/dev/null | head -1 || echo 'N/A'; elif [ -d /sys/class/drm/card0/device/mem_info_vram_total ]; then echo 'AMD'; else echo 'Integrated'; fi"
+    },
+
+    "cpu": {
+        "format": "CPU: {usage}%",
+        "interval": 2,
+        "on-click": "olarila-activity-monitor"
+    },
+
+    "memory": {
+        "format": "RAM: {}%",
+        "interval": 5
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "⚡ {capacity}%",
+        "format-plugged": "🔌 {capacity}%",
+        "format-icons": {
+            "charging": ["⚡"],
+            "discharging": ["🔋"]
+        },
+        "tooltip-format": "Battery: {capacity}%\nStatus: {status}\nTime: {timeTo}"
+    },
+
+    "clock": {
+        "tooltip-format": "<big>{:%A, %B %d %Y}</big>\n<tt><small>{calendar}</small></tt>",
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a %b %d  %H:%M}",
+        "interval": 1,
+        "on-click": "olarila-calendar"
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "wlogout -p 0 -C 5 -R 5 -r 5 -L 5",
+        "tooltip": "Power Options",
+        "interval": "once"
+    }
+}

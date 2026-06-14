@@ -1,0 +1,16 @@
+[Unit]
+Description=OlarilaOS Enhanced Boot Chime
+After=local-fs.target sound.target
+Before=graphical.target
+ConditionPathExists=/usr/share/olarila/boot-chime.wav
+ConditionPathExists=/etc/olarila/boot-chime.conf
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/olarila-boot-chime
+Environment=HOME=/root
+EnvironmentFile=-/etc/olarila/boot-chime.conf
+
+[Install]
+WantedBy=graphical.target
